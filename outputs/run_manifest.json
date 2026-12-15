@@ -1,6 +1,6 @@
 {
-  "run_at_utc": "2026-12-07T20:33:27Z",
-  "git_sha": "1f8b0383432281be8f50c07255a356781372d888",
+  "run_at_utc": "2026-12-15T03:15:41Z",
+  "git_sha": "efdd0bc8402d2e5e93dd22bda051032c93efb030",
   "config_hash": "4bdc7b1df83a78cf",
   "raw_data_hash": "ad25eede08a37ed8",
   "warehouse_rows": {
@@ -10,7 +10,7 @@
   "stages": [
     {
       "name": "warehouse",
-      "seconds": 4.6,
+      "seconds": 5.1,
       "tables": [
         "calculations",
         "data_profile",
@@ -22,7 +22,7 @@
     },
     {
       "name": "recovery_model",
-      "seconds": 19.9,
+      "seconds": 28.1,
       "tables": [
         "interval_coverage_by_category",
         "recovery_calibration",
@@ -39,7 +39,7 @@
     },
     {
       "name": "anchor_impact",
-      "seconds": 2.5,
+      "seconds": 5.5,
       "tables": [
         "pricing_anchor_impact"
       ],
@@ -48,7 +48,7 @@
     },
     {
       "name": "sale_timing",
-      "seconds": 9.8,
+      "seconds": 15.2,
       "tables": [
         "hazard_calibration",
         "km_by_premium",
@@ -59,7 +59,7 @@
     },
     {
       "name": "channel_and_waiting",
-      "seconds": 2.9,
+      "seconds": 4.6,
       "tables": [
         "breakeven_table",
         "pilot_ate",
@@ -80,7 +80,7 @@
     },
     {
       "name": "effort_rule",
-      "seconds": 0.1,
+      "seconds": 0.2,
       "tables": [
         "min_item_value",
         "net_value_by_category_band",
@@ -92,7 +92,7 @@
     },
     {
       "name": "sources_and_lots",
-      "seconds": 3.2,
+      "seconds": 4.1,
       "tables": [
         "bid_backtest",
         "bid_sweep",
@@ -105,7 +105,7 @@
     },
     {
       "name": "match_quality",
-      "seconds": 1.5,
+      "seconds": 2.0,
       "tables": [
         "match_review_gain"
       ],
@@ -114,7 +114,7 @@
     },
     {
       "name": "decision_engine",
-      "seconds": 6.0,
+      "seconds": 9.1,
       "tables": [
         "intake_cards",
         "value_levers"
@@ -146,7 +146,7 @@
   "models_saved": {
     "recovery": {
       "file": "models/recovery.joblib",
-      "bytes": 6328707
+      "bytes": 6315858
     },
     "sale_timing": {
       "file": "models/sale_timing.joblib",
@@ -158,13 +158,13 @@
     }
   },
   "headline": {
-    "recovery_mae": 0.16909748062430718,
+    "recovery_mae": 0.16894416959195913,
     "incumbent_mae": 0.18748356153179016,
-    "recovery_total_error_pct": -0.02513275023508932,
-    "auc_sold": 0.8208207265707267,
-    "interval_coverage": 0.7891798759476223,
+    "recovery_total_error_pct": -0.026897564051663436,
+    "auc_sold": 0.8206393763893765,
+    "interval_coverage": 0.7841488628532047,
     "pilot_effect_per_retail_dollar": -0.012525418971905067,
-    "lever_anchor_per_month": 1529.648992462215,
+    "lever_anchor_per_month": 1140.1086026552982,
     "lever_routing_per_month": 11958.336125567166,
     "lever_markdown_per_month": 2752.4838060960838,
     "lever_photo_per_month": 10234.569220612886,
@@ -173,5 +173,5 @@
     "dq_warnings": 2
   },
   "tables_written": 47,
-  "total_seconds": 50.6
+  "total_seconds": 74.0
 }

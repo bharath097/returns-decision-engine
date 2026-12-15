@@ -29,11 +29,11 @@
   "recovery_eval": {
     "n_test": 14510,
     "model": {
-      "mae": 0.16909748062430718,
-      "rmse": 0.24290962260632523,
-      "bias": -0.013828952057869716,
-      "dollar_mae_per_item": 37.88402358989432,
-      "weighted_total_error_pct": -0.02513275023508932
+      "mae": 0.16894416959195913,
+      "rmse": 0.24304422994049488,
+      "bias": -0.014534624604729185,
+      "dollar_mae_per_item": 37.8311798901605,
+      "weighted_total_error_pct": -0.026897564051663436
     },
     "category_median_baseline": {
       "mae": 0.2094651012589157,
@@ -50,28 +50,28 @@
       "weighted_total_error_pct": 0.12598655046792562
     },
     "naive_sold_only_model": {
-      "mae": 0.18055495542052552,
-      "rmse": 0.25146028982545177,
-      "bias": 0.0531867842722036,
-      "dollar_mae_per_item": 40.12919234017197,
-      "weighted_total_error_pct": 0.12825713257793558
+      "mae": 0.18015312945206982,
+      "rmse": 0.25129065492502534,
+      "bias": 0.05295271958232051,
+      "dollar_mae_per_item": 40.0402807250205,
+      "weighted_total_error_pct": 0.12681908086413785
     },
-    "auc_sold": 0.8208207265707267,
-    "logloss_sold": 0.38371518516639463,
-    "interval_coverage": 0.7891798759476223,
+    "auc_sold": 0.8206393763893765,
+    "logloss_sold": 0.38357800118848345,
+    "interval_coverage": 0.7841488628532047,
     "interval_target": 0.8,
-    "interval_mean_width": 0.48634365875884966,
+    "interval_mean_width": 0.4875130919412622,
     "vs_truth_expected_recovery": {
-      "model_mae": 0.08216488511311851,
+      "model_mae": 0.08223178091123089,
       "baseline_mae": 0.1367239749287568,
       "production_mae": 0.11941651964162646,
-      "model_corr": 0.7978560364929367
+      "model_corr": 0.7965595422259518
     }
   },
   "naive_demo": {
     "actual_mean": 0.3288790454717018,
-    "naive_sold_only_mean": 0.38206582974390546,
-    "two_part_mean": 0.31505009341383217
+    "naive_sold_only_mean": 0.3818317650540224,
+    "two_part_mean": 0.3143444208669727
   },
   "hazard_eval": {
     "km_p_sold": 0.5870176165202461,
@@ -116,9 +116,9 @@
     "rmse_shrunk": 0.015663580442780663
   },
   "lot_model": {
-    "corr": 0.9798237025628797,
-    "bias_pct": -0.0012311532803148673,
-    "median_sigma_rate": 0.05034470044772702
+    "corr": 0.9798237025628789,
+    "bias_pct": -0.0012311532803170877,
+    "median_sigma_rate": 0.05034470044773169
   },
   "match_cv": {
     "n_audited": 4388,
@@ -133,9 +133,9 @@
     "true_wrong_share": 0.1056566297466172
   },
   "retrain_decision": {
-    "reference_mae": 0.1716105138989972,
-    "recent_mae": 0.17415410690305272,
-    "degradation_pct": 0.014821894919285539,
+    "reference_mae": 0.1711712301689949,
+    "recent_mae": 0.17414697239533727,
+    "degradation_pct": 0.017384593330342035,
     "alert_features": [
       "listing_moy",
       "source_type",

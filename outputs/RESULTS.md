@@ -4,8 +4,8 @@
 
 ## Headlines
 
-1. **Recovery model.** On a holdout after the training window, the two-part model has MAE 0.169 vs 0.187 for an incumbent category x condition lookup and 0.209 for a category average. Total predicted dollars are within -2.5% of actual (incumbent +12.6%, naive sold-only model +12.8%). Probability-of-sale AUC 0.821. The 80% intervals cover 78.9% of outcomes.
-2. **What the estimate is worth.** Used to anchor a fixed-price list price with no premium, the new model adds $1.23 per item over the incumbent (95% CI $0.92 to $1.68), about $1,530 per month at 1,245 fixed-price items per month; perfect item-level knowledge would add $3.37 per item. At a +20% premium the anchor matters little (-$0.04 per item, CI -$0.45 to $0.37; the new model's lower anchor lists items cheaper than the incumbent's at this premium). **A better number is worth little unless the decision using it is also right.**
+1. **Recovery model.** On a holdout after the training window, the two-part model has MAE 0.169 vs 0.187 for an incumbent category x condition lookup and 0.209 for a category average. Total predicted dollars are within -2.7% of actual (incumbent +12.6%, naive sold-only model +12.7%). Probability-of-sale AUC 0.821. The 80% intervals cover 78.4% of outcomes.
+2. **What the estimate is worth.** Used to anchor a fixed-price list price with no premium, the new model adds $0.92 per item over the incumbent (95% CI $0.57 to $1.40), about $1,140 per month at 1,245 fixed-price items per month; perfect item-level knowledge would add $3.37 per item. At a +20% premium the anchor matters little (-$0.25 per item, CI -$0.69 to $0.18; the new model's lower anchor lists items cheaper than the incumbent's at this premium). **A better number is worth little unless the decision using it is also right.**
 3. **Zero problem.** Fixed-price-first at these parameters is *not* better than auction on average: effect on net value per retail dollar -0.013 (95% CI -0.020 to -0.005); it takes 14.1 days against 4.1. The three views of the same pilot disagree (see below), which is the point of measuring the strategy rather than the first channel. Choosing the channel item by item changes value by $4.37 per item against always-auction (held-out). By category, fixed-price-first clearly wins in: Large_appliances (+0.070); auction clearly wins in: Laptops_current (-0.056), Smartphones (-0.052), Gaming (-0.052), Beauty_health (-0.033), Toys_games (-0.029); the rest are indistinguishable from zero at this sample size.
 4. **Waiting rule.** Scored under the simulator's true mechanism, a learned markdown schedule earns 0.322 net value per retail dollar against 0.295 for the best single held price. Restricted to the premium range the pilot actually tested the schedule earns 0.303; the rest of the gain is extrapolation and should be confirmed with a randomized markdown test.
 5. **Effort.** Extra photos pay for themselves from roughly the 50-100 retail band up (pooled uplift 4.2% of sale price after fees against about $1.06 of labor).
@@ -57,15 +57,15 @@ Duplicates would have overstated lot cost if left in:
 
 | model | mae | rmse | bias | dollar_mae_per_item | weighted_total_error_pct |
 |---|---|---|---|---|---|
-| two-part model (new) | 0.169 | 0.243 | -0.014 | 37.884 | -0.025 |
+| two-part model (new) | 0.169 | 0.243 | -0.015 | 37.831 | -0.027 |
 | category average | 0.209 | 0.281 | 0.021 | 49.990 | 0.065 |
 | incumbent (category x condition lookup) | 0.187 | 0.259 | 0.052 | 42.949 | 0.126 |
-| naive sold-only model | 0.181 | 0.251 | 0.053 | 40.129 | 0.128 |
+| naive sold-only model | 0.180 | 0.251 | 0.053 | 40.040 | 0.127 |
 
 ![calibration](figures/01_recovery_calibration.png)
 ![comparison](figures/02_model_comparison.png)
 
-A model trained only on items that sold predicts a mean recovery of 0.382 against 0.329 actual; the two-part model predicts 0.315.
+A model trained only on items that sold predicts a mean recovery of 0.382 against 0.329 actual; the two-part model predicts 0.314.
 
 ![importance](figures/03_feature_importance.png)
 ![category](figures/04_error_by_category.png)
@@ -84,16 +84,16 @@ Lot-grouped cross-validation (3 folds):
 | premium | anchor | net_value_per_item | gain_vs_first_per_item | lo95 | hi95 | gain_per_month |
 |---|---|---|---|---|---|---|
 | 0.00 | incumbent | 95.19 | 0.00 | 0.00 | 0.00 | 0.00 |
-| 0.00 | new model | 96.42 | 1.23 | 0.92 | 1.68 | 1,529.65 |
+| 0.00 | new model | 96.11 | 0.92 | 0.57 | 1.40 | 1,140.11 |
 | 0.00 | oracle (item-level truth, upper bound) | 98.57 | 3.37 | 2.84 | 3.94 | 4,199.32 |
 | 0.10 | incumbent | 96.85 | 0.00 | 0.00 | 0.00 | 0.00 |
-| 0.10 | new model | 97.48 | 0.63 | 0.26 | 1.06 | 790.18 |
+| 0.10 | new model | 97.17 | 0.32 | -0.04 | 0.77 | 400.33 |
 | 0.10 | oracle (item-level truth, upper bound) | 98.70 | 1.85 | 1.32 | 2.38 | 2,304.12 |
 | 0.20 | incumbent | 97.01 | 0.00 | 0.00 | 0.00 | 0.00 |
-| 0.20 | new model | 96.98 | -0.04 | -0.45 | 0.37 | -44.58 |
+| 0.20 | new model | 96.76 | -0.25 | -0.69 | 0.18 | -312.32 |
 | 0.20 | oracle (item-level truth, upper bound) | 97.12 | 0.11 | -0.42 | 0.56 | 134.59 |
 | 0.30 | incumbent | 96.30 | 0.00 | 0.00 | 0.00 | 0.00 |
-| 0.30 | new model | 95.71 | -0.59 | -0.98 | -0.14 | -736.94 |
+| 0.30 | new model | 95.56 | -0.74 | -1.14 | -0.30 | -924.79 |
 | 0.30 | oracle (item-level truth, upper bound) | 94.69 | -1.61 | -2.23 | -1.07 | -2,009.14 |
 
 ![impact](figures/18_pricing_anchor_impact.png)
