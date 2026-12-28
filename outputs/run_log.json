@@ -1,14 +1,14 @@
 {
   "timings_seconds": {
-    "warehouse": 4.3,
-    "recovery_model": 20.7,
-    "anchor_impact": 2.5,
-    "sale_timing": 10.8,
-    "channel_and_waiting": 3.0,
+    "warehouse": 5.2,
+    "recovery_model": 23.3,
+    "anchor_impact": 2.4,
+    "sale_timing": 11.5,
+    "channel_and_waiting": 3.3,
     "effort_rule": 0.1,
-    "sources_and_lots": 3.3,
-    "match_quality": 1.7,
-    "decision_engine": 6.6,
+    "sources_and_lots": 3.6,
+    "match_quality": 1.8,
+    "decision_engine": 6.3,
     "monitoring": 0.1,
     "metric_layer": 0.0
   },

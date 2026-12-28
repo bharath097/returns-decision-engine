@@ -1,6 +1,6 @@
 {
-  "run_at_utc": "2026-12-21T16:41:42Z",
-  "git_sha": "f911737ee6ce0bfbed900a3066807e4b3464a135",
+  "run_at_utc": "2026-12-28T17:32:05Z",
+  "git_sha": "cfb225f548bcaf062ecdf20b00ba32413d51e3e4",
   "config_hash": "4bdc7b1df83a78cf",
   "raw_data_hash": "ad25eede08a37ed8",
   "warehouse_rows": {
@@ -10,7 +10,7 @@
   "stages": [
     {
       "name": "warehouse",
-      "seconds": 4.3,
+      "seconds": 5.2,
       "tables": [
         "calculations",
         "data_profile",
@@ -22,7 +22,7 @@
     },
     {
       "name": "recovery_model",
-      "seconds": 20.7,
+      "seconds": 23.3,
       "tables": [
         "interval_coverage_by_category",
         "recovery_calibration",
@@ -39,7 +39,7 @@
     },
     {
       "name": "anchor_impact",
-      "seconds": 2.5,
+      "seconds": 2.4,
       "tables": [
         "pricing_anchor_impact"
       ],
@@ -48,7 +48,7 @@
     },
     {
       "name": "sale_timing",
-      "seconds": 10.8,
+      "seconds": 11.5,
       "tables": [
         "hazard_calibration",
         "km_by_premium",
@@ -59,7 +59,7 @@
     },
     {
       "name": "channel_and_waiting",
-      "seconds": 3.0,
+      "seconds": 3.3,
       "tables": [
         "breakeven_table",
         "pilot_ate",
@@ -92,7 +92,7 @@
     },
     {
       "name": "sources_and_lots",
-      "seconds": 3.3,
+      "seconds": 3.6,
       "tables": [
         "bid_backtest",
         "bid_sweep",
@@ -105,7 +105,7 @@
     },
     {
       "name": "match_quality",
-      "seconds": 1.7,
+      "seconds": 1.8,
       "tables": [
         "match_review_gain"
       ],
@@ -114,7 +114,7 @@
     },
     {
       "name": "decision_engine",
-      "seconds": 6.6,
+      "seconds": 6.3,
       "tables": [
         "intake_cards",
         "value_levers"
@@ -173,5 +173,5 @@
     "dq_warnings": 2
   },
   "tables_written": 47,
-  "total_seconds": 53.1
+  "total_seconds": 57.6
 }
